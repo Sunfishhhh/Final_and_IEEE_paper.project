@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Dataset explorer | GridScope{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">PROTECTED DATA WORKSPACE · GRD-04</span><h1>Dataset explorer</h1><p>Source inspection, selected subset, cleaning summary, and validation.</p></div></section>
+<section class="dataset-summary-grid">
+  <article class="metric-card"><span>PRIMARY FILE</span><strong>H4_Wh.csv</strong><small>One-minute energy records</small></article>
+  <article class="metric-card"><span>SELECTED SUBSET</span><strong>{{ "{:,.0f}".format(cleaning.final_filtered_rows) if cleaning else "—" }}</strong><small>20–26 April 2020 · inclusive</small></article>
+  <article class="metric-card"><span>ROWS REMOVED FOR MISSING VALUES</span><strong>{{ "{:,.0f}".format(cleaning.rows_with_missing_measurements_removed) if cleaning else "—" }}</strong><small>In selected primary subset</small></article>
+  <article class="metric-card"><span>DUPLICATE TIMESTAMPS REMOVED</span><strong>{{ "{:,.0f}".format(cleaning.duplicate_timestamps_removed) if cleaning else "—" }}</strong><small>In selected primary subset</small></article>
+</section>
+{% if cleaning %}
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">PROCESSING SUMMARY</span><h2>Load, filter, and cleaning stages</h2></div></div>
+<div class="summary-grid">
+  <div class="summary-item"><span>Full-year rows loaded</span><strong>{{ "{:,.0f}".format(cleaning.full_year_rows_loaded) }}</strong></div>
+  <div class="summary-item"><span>Full-year absent minute slots</span><strong>{{ cleaning.full_year_calendar_slots_not_present }}</strong></div>
+  <div class="summary-item"><span>Rows after selected filter</span><strong>{{ "{:,.0f}".format(cleaning.final_filtered_rows) }}</strong></div>
+  <div class="summary-item"><span>Rows removed for missing values</span><strong>{{ cleaning.rows_with_missing_measurements_removed }}</strong></div>
+  <div class="summary-item"><span>Duplicate timestamps removed</span><strong>{{ cleaning.duplicate_timestamps_removed }}</strong></div>
+  <div class="summary-item"><span>Energy-balance flags</span><strong>{{ cleaning.energy_balance_check.flagged_rows }}</strong></div>
+</div>
+<div class="notice">The primary seven-day subset is complete. Statistical outliers and small energy-balance discrepancies are flagged and retained; they are not silently deleted.</div>
+</section>
+{% endif %}
+{% if validation %}
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">CROSS-FILE VALIDATION</span><h2>H4 power and energy files</h2></div><span class="tag">{{ validation.matched_complete_power_rows }} matched rows</span></div>
+<p class="body-copy">The H4_W timestamps were shifted by one hour during the observed daylight-saving interval before comparison with H4_Wh. The primary analysis remains based on the energy file because it contains direct grid-import and grid-export measurements.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Matched rows</th><th>Within 1 W</th><th>Mean absolute difference</th></tr></thead><tbody>{% for name, row in validation.variables.items() %}<tr><td>{{ name }}</td><td>{{ row.matched_rows }}</td><td>{{ "%.3f"|format(row.within_1_w_percent) }}%</td><td>{{ "%.3f"|format(row.mean_absolute_difference_w) }} W</td></tr>{% endfor %}</tbody></table></div>
+<p class="table-note">{{ validation.note }}</p>
+</section>
+{% endif %}
+{% if groups %}
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">COMPARISON GROUPS</span><h2>Operating-mode summary</h2></div></div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Observations</th><th>Mean load (kW)</th><th>Mean grid import (kW)</th><th>Mean battery net power (kW)</th><th>Mean SOC (%)</th></tr></thead><tbody>{% for row in groups %}<tr><td>{{ row.operating_mode }}</td><td>{{ row.count }}</td><td>{{ "%.4f"|format(row.mean_load_kw) }}</td><td>{{ "%.4f"|format(row.mean_grid_import_kw) }}</td><td>{{ "%.4f"|format(row.mean_battery_net_power_kw) }}</td><td>{{ "%.2f"|format(row.mean_soc_percent) }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
+{% if preview %}
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">CLEANED DATA PREVIEW</span><h2>First 12 retained observations</h2></div><a href="{{ url_for('research_output', kind='tables', filename='cleaned_subset.csv') }}">Download full cleaned subset ↧</a></div>
+<div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Mode</th><th>Load (kW)</th><th>Grid import (kW)</th><th>Battery net (kW)</th><th>SOC (%)</th></tr></thead><tbody>{% for row in preview %}<tr><td>{{ row.date }}</td><td>{{ row.operating_mode }}</td><td>{{ "%.4f"|format(row.load_kw) }}</td><td>{{ "%.4f"|format(row.grid_import_kw) }}</td><td>{{ "%.4f"|format(row.battery_power_kw) }}</td><td>{{ "%.1f"|format(row['State of Charge(%)']) }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
+{% endblock %}

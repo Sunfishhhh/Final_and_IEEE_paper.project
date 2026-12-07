@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}GridScope | GRD-04{% endblock %}
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="live-dot"></span> SMART GRID AND POWER TELEMETRY · GRD-04</span>
+    <h1>Understanding the peak.<br><em>Managing the demand.</em></h1>
+    <p class="hero-lede">A Python and Flask research application examining household electricity demand, battery charging and discharge, and grid import using one-minute StoreNet measurements.</p>
+    <div class="hero-actions">
+      {% if current_user.is_authenticated %}
+        <a class="button primary" href="{{ url_for('dashboard') }}">Open research dashboard <span>↗</span></a>
+      {% else %}
+        <a class="button primary" href="{{ url_for('register') }}">Create research account <span>↗</span></a>
+        <a class="button secondary" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
+    </div>
+    <div class="hero-meta"><span>H4 household</span><span>20–26 April 2020</span><span>1-minute records</span></div>
+  </div>
+  <div class="hero-visual" aria-label="Conceptual battery and grid illustration">
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+    <div class="power-line line-a"></div><div class="power-line line-b"></div>
+    <div class="battery-card">
+      <div class="battery-top"><span>ENERGY STORAGE</span><span class="status-pill">● ACTIVE</span></div>
+      <div class="battery-icon"><div class="battery-level"></div><span>ϟ</span></div>
+      <div class="battery-label">BATTERY SYSTEM <strong>H4</strong></div>
+      <div class="battery-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="battery-foot"><span>CHARGE</span><span>DISCHARGE</span><span>GRID</span></div>
+    </div>
+    <div class="floating-chip chip-one"><span>LOAD</span><strong>kW</strong></div>
+    <div class="floating-chip chip-two"><span>STATE OF CHARGE</span><strong>%</strong></div>
+  </div>
+</section>
+<section class="intro-strip">
+  <div><span class="eyebrow">RESEARCH PURPOSE</span><h2>From raw telemetry to engineering insight.</h2></div>
+  <p>GridScope processes the selected household dataset, summarizes operating conditions, compares charging and discharging periods, and presents static and animated visualizations. The application reports measured values separately from derived estimates.</p>
+</section>
+<section class="feature-grid">
+  <article class="feature-card"><span class="feature-index">01</span><h3>Measured data</h3><p>StoreNet household energy records containing load, PV generation, battery energy, grid import, and state of charge.</p></article>
+  <article class="feature-card"><span class="feature-index">02</span><h3>Numerical analysis</h3><p>NumPy and Pandas calculations for descriptive statistics, distributions, outliers, correlations, and operating-mode comparisons.</p></article>
+  <article class="feature-card"><span class="feature-index">03</span><h3>Interactive research</h3><p>A protected dashboard with three static graphs, two playable data animations, and downloadable research tables.</p></article>
+</section>
+{% endblock %}

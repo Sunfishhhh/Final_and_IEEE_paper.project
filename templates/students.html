@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Activity 10 student records | GridScope{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ACTIVITY 10 FOUNDATION</span><h1>Student records</h1><p>Legacy protected student-list feature retained from Laboratory Activity 10.</p></div></section>
+<section class="panel">
+  <h2>Student list <span class="tag">{{ students|length }} records</span></h2>
+  {% if can_manage %}<form method="post" action="{{ url_for('add_student') }}" class="inline-form">{{ form.hidden_tag() }}{{ form.name(placeholder='Full name') }}{{ form.email(placeholder='Email') }}{{ form.submit(class_='button primary') }}</form>{% else %}<p class="muted">Your account has read-only access to this legacy page.</p>{% endif %}
+  <div class="table-wrap"><table><thead><tr><th>Full name</th><th>Email</th>{% if can_manage %}<th>Action</th>{% endif %}</tr></thead><tbody>{% for student in students %}<tr><td>{{ student.full_name }}</td><td>{{ student.email }}</td>{% if can_manage %}<td><form method="post" action="{{ url_for('delete_student', record_id=student.id) }}">{{ action_form.hidden_tag() }}<button class="text-button danger-text" type="submit">Delete</button></form></td>{% endif %}</tr>{% else %}<tr><td colspan="3">No student records yet.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

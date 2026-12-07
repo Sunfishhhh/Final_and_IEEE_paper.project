@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Profile | GridScope{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Your profile</h1><p>Profile management retained from Laboratory Activity 10.</p></div></section>
+<section class="panel profile-panel">
+  {% if user.image_filename %}<img class="profile-image" src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" alt="Profile picture">{% else %}<div class="profile-placeholder">{{ current_user.email[0]|upper }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="auth-form">{{ form.hidden_tag() }}<div class="field">{{ form.display_name.label }}{{ form.display_name() }}{% with field=form.display_name %}{% include '_errors.html' %}{% endwith %}</div><div class="field">{{ form.picture.label }}{{ form.picture() }}{% with field=form.picture %}{% include '_errors.html' %}{% endwith %}</div>{{ form.submit(class_='button primary') }}</form>
+</section>
+{% endblock %}

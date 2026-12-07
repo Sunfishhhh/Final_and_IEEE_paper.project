@@ -1,0 +1,44 @@
+{
+  "source_file": "H4_Wh.csv",
+  "full_year_rows_loaded": 526979,
+  "full_year_expected_minute_slots": 527040,
+  "full_year_calendar_slots_not_present": 61,
+  "full_year_internal_timestamp_gaps": 0,
+  "full_year_missing_numeric_cells": 0,
+  "full_year_duplicate_timestamps": 0,
+  "filter": {
+    "household": "H4",
+    "start_inclusive": "2020-04-20 00:00:00",
+    "end_inclusive": "2020-04-26 23:59:00",
+    "expected_minutes": 10080
+  },
+  "rows_before_cleaning": 10080,
+  "invalid_timestamps": 0,
+  "missing_numeric_cells_before_cleaning": 0,
+  "duplicate_timestamps_removed": 0,
+  "rows_with_missing_measurements_removed": 0,
+  "negative_measurement_counts": {
+    "Discharge(Wh)": 0,
+    "Charge(Wh)": 0,
+    "Production(Wh)": 0,
+    "Consumption(Wh)": 0,
+    "Feed-in(Wh)": 0,
+    "From grid(Wh)": 0,
+    "State of Charge(%)": 0
+  },
+  "state_of_charge_out_of_range": 0,
+  "non_one_minute_gaps_within_filter": 0,
+  "largest_timestamp_gap_minutes": 1.0,
+  "rows_after_cleaning": 10080,
+  "outliers_removed": 0,
+  "outlier_policy": "IQR flags are reported; no statistical outliers are removed.",
+  "final_filtered_rows": 10080,
+  "energy_balance_check": {
+    "equation": "From grid + PV production + battery discharge = consumption + battery charge + grid feed-in",
+    "tolerance_wh": 0.02,
+    "flagged_rows": 5,
+    "maximum_absolute_residual_wh": 1.769999999999996,
+    "mean_absolute_residual_wh": 0.0006835317460323966,
+    "action": "Retained and flagged; small discrepancies may reflect rounding or source-record differences."
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "project_title": "Battery Discharge and Residential Peak Demand: A Telemetry Analysis of Household H4",
+  "topic_id": "GRD-04",
+  "household": "H4",
+  "period": {
+    "start": "2020-04-20 00:00:00",
+    "end": "2020-04-26 23:59:00",
+    "duration_days": 7
+  },
+  "observation_count": 10080,
+  "sampling_interval": "1 minute",
+  "processing_scope": "Full-year CSV load, selected-period filtering and cleaning, calculations, cross-file validation, graph and animation generation, and CSV/JSON exports; excludes Flask startup and browser rendering.",
+  "descriptive_statistics": [
+    {
+      "variable": "Household consumption",
+      "source_column": "load_kw",
+      "unit": "kW",
+      "count": 10080,
+      "mean": 0.510058244047619,
+      "median": 0.17279999999999998,
+      "sample_std_ddof1": 0.8892212940434052,
+      "sample_variance_ddof1": 0.7907145097802282,
+      "minimum": 0.049199999999999994,
+      "maximum": 10.6218,
+      "range": 10.5726,
+      "skewness_pandas_adjusted": 3.0978153254718044,
+      "q1": 0.093,
+      "q3": 0.297,
+      "iqr": 0.204
+    },
+    {
+      "variable": "Grid import",
+      "source_column": "grid_import_kw",
+      "unit": "kW",
+      "count": 10080,
+      "mean": 0.3031103273809524,
+      "median": 0.034199999999999994,
+      "sample_std_ddof1": 0.6223239182815458,
+      "sample_variance_ddof1": 0.38728705926529605,
+      "minimum": 0.0,
+      "maximum": 7.422,
+      "range": 7.422,
+      "skewness_pandas_adjusted": 3.807164450122348,
+      "q1": 0.027,
+      "q3": 0.1998,
+      "iqr": 0.1728
+    },
+    {
+      "variable": "Battery net power",
+      "source_column": "battery_power_kw",
+      "unit": "kW",
+      "count": 10080,
+      "mean": -0.02593613095238094,
+      "median": 0.0,
+      "sample_std_ddof1": 0.8287654698216845,
+      "sample_variance_ddof1": 0.6868522039687576,
+      "minimum": -1.9991999999999999,
+      "maximum": 6.1499999999999995,
+      "range": 8.149199999999999,
+      "skewness_pandas_adjusted": 1.3283182816947487,
+      "q1": -0.31710000000000005,
+      "q3": 0.12419999999999999,
+      "iqr": 0.4413
+    },
+    {
+      "variable": "State of charge",
+      "source_column": "State of Charge(%)",
+      "unit": "%",
+      "count": 10080,
+      "mean": 56.44603174603174,
+      "median": 67.0,
+      "sample_std_ddof1": 33.33557947444819,
+      "sample_variance_ddof1": 1111.2608588972514,
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "range": 100.0,
+      "skewness_pandas_adjusted": -0.3573164035092233,
+      "q1": 26.0,
+      "q3": 84.0,
+      "iqr": 58.0
+    }
+  ],
+  "outlier_assessment": [
+    {
+      "variable": "Household consumption",
+      "column": "load_kw",
+      "unit": "kW",
+      "q1": 0.093,
+      "q3": 0.297,
+      "iqr": 0.204,
+      "lower_fence": -0.213,
+      "upper_fence": 0.603,
+      "low_outliers": 0,
+      "high_outliers": 1624,
+      "flagged_total": 1624,
+      "flagged_percent": 16.11111111111111,
+      "action": "Flagged only; retained for analysis and engineering review."
+    },
+    {
+      "variable": "Grid import",
+      "column": "grid_import_kw",
+      "unit": "kW",
+      "q1": 0.027,
+      "q3": 0.1998,
+      "iqr": 0.1728,
+      "lower_fence": -0.2322,
+      "upper_fence": 0.45899999999999996,
+      "low_outliers": 0,
+      "high_outliers": 1683,
+      "flagged_total": 1683,
+      "flagged_percent": 16.69642857142857,
+      "action": "Flagged only; retained for analysis and engineering review."
+    },
+    {
+      "variable": "Battery net power",
+      "column": "battery_power_kw",
+      "unit": "kW",
+      "q1": -0.31710000000000005,
+      "q3": 0.12419999999999999,
+      "iqr": 0.4413,
+      "lower_fence": -0.9790500000000001,
+      "upper_fence": 0.78615,
+      "low_outliers": 1651,
+      "high_outliers": 943,
+      "flagged_total": 2594,
+      "flagged_percent": 25.73412698412698,
+      "action": "Flagged only; retained for analysis and engineering review."
+    }
+  ],
+  "group_comparison": [
+    {
+      "operating_mode": "Charging",
+      "count": 4358,
+      "mean_load_kw": 0.32619912804038553,
+      "mean_grid_import_kw": 0.5122807021569528,
+      "mean_battery_net_power_kw": -0.5916748279027076,
+      "mean_soc_percent": 47.60933914639743,
+      "median_load_kw": 0.1608,
+      "median_grid_import_kw": 0.1026
+    },
+    {
+      "operating_mode": "Discharging",
+      "count": 3138,
+      "mean_load_kw": 0.995851051625239,
+      "mean_grid_import_kw": 0.095618068833652,
+      "mean_battery_net_power_kw": 0.7383947418738049,
+      "mean_soc_percent": 55.333492670490756,
+      "median_load_kw": 0.315,
+      "median_grid_import_kw": 0.0288
+    },
+    {
+      "operating_mode": "Idle",
+      "count": 2584,
+      "mean_load_kw": 0.23019763931888543,
+      "mean_grid_import_kw": 0.20231551857585142,
+      "mean_battery_net_power_kw": 0.0,
+      "mean_soc_percent": 72.70046439628483,
+      "median_load_kw": 0.1266,
+      "median_grid_import_kw": 0.1032
+    }
+  ],
+  "correlations": [
+    {
+      "variable_1": "Household consumption",
+      "variable_2": "Battery discharge",
+      "pearson_r": 0.7687451485610182,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Household consumption",
+      "variable_2": "Battery net power",
+      "pearson_r": 0.6783236850270535,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Household consumption",
+      "variable_2": "Grid import",
+      "pearson_r": 0.4793494490611423,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Household consumption",
+      "variable_2": "State of charge",
+      "pearson_r": -0.1409027014156641,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Battery discharge",
+      "variable_2": "Battery net power",
+      "pearson_r": 0.8546526799802192,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Battery discharge",
+      "variable_2": "Grid import",
+      "pearson_r": -0.03412795811253187,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Battery discharge",
+      "variable_2": "State of charge",
+      "pearson_r": -0.10214255606827091,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Battery net power",
+      "variable_2": "Grid import",
+      "pearson_r": -0.14787415210260044,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Battery net power",
+      "variable_2": "State of charge",
+      "pearson_r": -0.016449242192250028,
+      "method": "Pearson product-moment correlation"
+    },
+    {
+      "variable_1": "Grid import",
+      "variable_2": "State of charge",
+      "pearson_r": -0.15672220084759275,
+      "method": "Pearson product-moment correlation"
+    }
+  ],
+  "daily_peak_comparison": [
+    {
+      "date": "2020-04-20",
+      "load_peak_kw": 2.5121999999999995,
+      "estimated_no_battery_peak_kw": 2.2859999999999996,
+      "measured_grid_import_peak_kw": 2.1437999999999997,
+      "battery_discharge_peak_kw": 2.217
+    },
+    {
+      "date": "2020-04-21",
+      "load_peak_kw": 4.0092,
+      "estimated_no_battery_peak_kw": 3.6197999999999997,
+      "measured_grid_import_peak_kw": 1.1652,
+      "battery_discharge_peak_kw": 3.1937999999999995
+    },
+    {
+      "date": "2020-04-22",
+      "load_peak_kw": 4.6122000000000005,
+      "estimated_no_battery_peak_kw": 3.1092000000000004,
+      "measured_grid_import_peak_kw": 1.2864,
+      "battery_discharge_peak_kw": 2.8770000000000002
+    },
+    {
+      "date": "2020-04-23",
+      "load_peak_kw": 8.8122,
+      "estimated_no_battery_peak_kw": 8.7804,
+      "measured_grid_import_peak_kw": 4.7838,
+      "battery_discharge_peak_kw": 6.1499999999999995
+    },
+    {
+      "date": "2020-04-24",
+      "load_peak_kw": 5.884799999999999,
+      "estimated_no_battery_peak_kw": 5.435999999999999,
+      "measured_grid_import_peak_kw": 5.884799999999999,
+      "battery_discharge_peak_kw": 3.4139999999999997
+    },
+    {
+      "date": "2020-04-25",
+      "load_peak_kw": 10.6218,
+      "estimated_no_battery_peak_kw": 10.6218,
+      "measured_grid_import_peak_kw": 7.422,
+      "battery_discharge_peak_kw": 3.2052
+    },
+    {
+      "date": "2020-04-26",
+      "load_peak_kw": 6.5682,
+      "estimated_no_battery_peak_kw": 6.5682,
+      "measured_grid_import_peak_kw": 4.548,
+      "battery_discharge_peak_kw": 3.3
+    }
+  ],
+  "peak_shaving": {
+    "baseline_peak_kw": 10.6218,
+    "percentile_comparison": [
+      {
+        "percentile": 95.0,
+        "baseline_kw": 2.256719999999998,
+        "observed_grid_import_kw": 1.2234,
+        "difference_kw": 1.0333199999999978,
+        "difference_percent": 45.788578113368025
+      },
+      {
+        "percentile": 99.0,
+        "baseline_kw": 3.859571999999989,
+        "observed_grid_import_kw": 2.7230519999999987,
+        "difference_kw": 1.1365199999999902,
+        "difference_percent": 29.446788400371688
+      },
+      {
+        "percentile": 99.9,
+        "baseline_kw": 5.420689800000052,
+        "observed_grid_import_kw": 4.950453000000025,
+        "difference_kw": 0.470236800000027,
+        "difference_percent": 8.674851676626515
+      }
+    ],
+    "baseline_peak_timestamp": "2020-04-25 09:32:00",
+    "observed_grid_import_peak_kw": 7.422,
+    "observed_grid_import_peak_timestamp": "2020-04-25 09:32:00",
+    "estimated_peak_difference_kw": 3.1998000000000006,
+    "estimated_peak_difference_percent": 30.124837598147213,
+    "same_timestamp": true,
+    "at_baseline_peak": {
+      "load_kw": 10.6218,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 7.422,
+      "battery_discharge_kw": 3.1997999999999998,
+      "battery_charge_kw": 0.0,
+      "state_of_charge_percent": 15.0,
+      "operating_mode": "Discharging"
+    },
+    "baseline_definition": "max(load power - PV power, 0), assuming household load and PV output are unchanged and no battery is present.",
+    "caution": "This is a derived counterfactual estimate, not a directly measured no-battery experiment or a causal estimate of battery impact."
+  },
+  "power_file_validation": {
+    "available": true,
+    "method": "Power-file timestamps shifted +1 hour during 2020-03-29 02:00 to 2020-10-25 02:00 for empirical DST alignment.",
+    "power_rows_in_selected_period": 10080,
+    "matched_complete_power_rows": 10069,
+    "power_rows_with_missing_measurements": 11,
+    "dst_adjusted_power_rows_in_full_file": 302400,
+    "soc_exact_match_percent": 100.0,
+    "battery_nominal_power_rating_kw_from_dataset_paper": 3.3,
+    "energy_derived_discharge_above_nominal_count": 3,
+    "energy_derived_discharge_above_nominal_records": [
+      {
+        "timestamp": "2020-04-23 09:56:00",
+        "energy_record_wh": 78.49,
+        "energy_derived_power_kw": 4.7094,
+        "aligned_power_file_w": null
+      },
+      {
+        "timestamp": "2020-04-23 09:57:00",
+        "energy_record_wh": 102.5,
+        "energy_derived_power_kw": 6.1499999999999995,
+        "aligned_power_file_w": 3075.0
+      },
+      {
+        "timestamp": "2020-04-24 18:22:00",
+        "energy_record_wh": 56.9,
+        "energy_derived_power_kw": 3.4139999999999997,
+        "aligned_power_file_w": 1707.0
+      }
+    ],
+    "variables": {
+      "Discharge": {
+        "matched_rows": 10069,
+        "within_1_w_percent": 99.98013705432516,
+        "mean_absolute_difference_w": 0.5161585063064846,
+        "maximum_absolute_difference_w": 3075.0
+      },
+      "Charge": {
+        "matched_rows": 10069,
+        "within_1_w_percent": 99.99006852716258,
+        "mean_absolute_difference_w": 0.15955904260602324,
+        "maximum_absolute_difference_w": 975.0
+      },
+      "PV production": {
+        "matched_rows": 10069,
+        "within_1_w_percent": 99.97020558148773,
+        "mean_absolute_difference_w": 0.2112821531433116,
+        "maximum_absolute_difference_w": 1098.0
+      },
+      "Household consumption": {
+        "matched_rows": 10069,
+        "within_1_w_percent": 99.9106167444632,
+        "mean_absolute_difference_w": 0.8920051643658762,
+        "maximum_absolute_difference_w": 4406.200000000001
+      }
+    },
+    "note": "The H4_Wh file remains the primary source because it includes direct grid import and export energy. H4_W is used only for aligned cross-validation."
+  },
+  "cleaning_summary": {
+    "source_file": "H4_Wh.csv",
+    "full_year_rows_loaded": 526979,
+    "full_year_expected_minute_slots": 527040,
+    "full_year_calendar_slots_not_present": 61,
+    "full_year_internal_timestamp_gaps": 0,
+    "full_year_missing_numeric_cells": 0,
+    "full_year_duplicate_timestamps": 0,
+    "filter": {
+      "household": "H4",
+      "start_inclusive": "2020-04-20 00:00:00",
+      "end_inclusive": "2020-04-26 23:59:00",
+      "expected_minutes": 10080
+    },
+    "rows_before_cleaning": 10080,
+    "invalid_timestamps": 0,
+    "missing_numeric_cells_before_cleaning": 0,
+    "duplicate_timestamps_removed": 0,
+    "rows_with_missing_measurements_removed": 0,
+    "negative_measurement_counts": {
+      "Discharge(Wh)": 0,
+      "Charge(Wh)": 0,
+      "Production(Wh)": 0,
+      "Consumption(Wh)": 0,
+      "Feed-in(Wh)": 0,
+      "From grid(Wh)": 0,
+      "State of Charge(%)": 0
+    },
+    "state_of_charge_out_of_range": 0,
+    "non_one_minute_gaps_within_filter": 0,
+    "largest_timestamp_gap_minutes": 1.0,
+    "rows_after_cleaning": 10080,
+    "outliers_removed": 0,
+    "outlier_policy": "IQR flags are reported; no statistical outliers are removed.",
+    "final_filtered_rows": 10080,
+    "energy_balance_check": {
+      "equation": "From grid + PV production + battery discharge = consumption + battery charge + grid feed-in",
+      "tolerance_wh": 0.02,
+      "flagged_rows": 5,
+      "maximum_absolute_residual_wh": 1.769999999999996,
+      "mean_absolute_residual_wh": 0.0006835317460323966,
+      "action": "Retained and flagged; small discrepancies may reflect rounding or source-record differences."
+    }
+  },
+  "preview": [
+    {
+      "date": "2020-04-20 00:00:00",
+      "operating_mode": "Discharging",
+      "load_kw": 0.27599999999999997,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.0372,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.23879999999999998,
+      "battery_power_kw": 0.23879999999999998,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.27599999999999997,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:01:00",
+      "operating_mode": "Discharging",
+      "load_kw": 0.267,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.016800000000000002,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.2502,
+      "battery_power_kw": 0.2502,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.267,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:02:00",
+      "operating_mode": "Discharging",
+      "load_kw": 0.264,
+      "pv_generation_kw": 0.006,
+      "grid_import_kw": 0.222,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.036,
+      "battery_power_kw": 0.036,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.258,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:03:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2622,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2622,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2622,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:04:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.26099999999999995,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.26099999999999995,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.26099999999999995,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:05:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.26099999999999995,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.26099999999999995,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.26099999999999995,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:06:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.26099999999999995,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.26099999999999995,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.26099999999999995,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:07:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2532,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2532,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2532,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:08:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2598,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2598,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2598,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:09:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2598,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2598,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2598,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:10:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2592,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2592,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2592,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    },
+    {
+      "date": "2020-04-20 00:11:00",
+      "operating_mode": "Idle",
+      "load_kw": 0.2592,
+      "pv_generation_kw": 0.0,
+      "grid_import_kw": 0.2592,
+      "grid_export_kw": 0.0,
+      "charge_kw": 0.0,
+      "discharge_kw": 0.0,
+      "battery_power_kw": 0.0,
+      "State of Charge(%)": 53.0,
+      "estimated_no_battery_grid_kw": 0.2592,
+      "energy_balance_residual_wh": 0.0,
+      "energy_balance_flag": false
+    }
+  ],
+  "interpretation": {
+    "load_distribution": "The mean exceeds the median and positive skewness indicates a right-tailed demand distribution with a small number of high-load intervals.",
+    "operating_modes": "Mean household load is higher during discharging than charging in this selected sample; the comparison is descriptive and does not establish causation.",
+    "correlation": "Pearson correlation describes linear association only; it does not show that household load independently causes battery discharge.",
+    "peak": "This is a derived counterfactual estimate, not a directly measured no-battery experiment or a causal estimate of battery impact."
+  },
+  "processing_time_seconds": 6.881335300000501
+}

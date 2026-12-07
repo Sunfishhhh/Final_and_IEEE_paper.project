@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-art">
+    <div class="auth-glow glow-a"></div><div class="auth-glow glow-b"></div>
+    <div class="auth-kicker">GRD-04 / PEAK SHAVING DISCHARGE</div>
+    <div class="auth-energy-mark">ϟ</div>
+    <div class="auth-wave wave-one"></div><div class="auth-wave wave-two"></div>
+    <h2>Power in motion.</h2>
+    <p>Explore how battery operation relates to residential demand and grid import.</p>
+    <div class="auth-art-caption">GRID · STORAGE · TELEMETRY</div>
+  </div>
+  <div class="auth-panel">{% block auth_content %}{% endblock %}</div>
+</section>
+{% endblock %}

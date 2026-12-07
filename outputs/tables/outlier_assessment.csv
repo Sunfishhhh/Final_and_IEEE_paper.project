@@ -1,0 +1,4 @@
+variable,column,unit,q1,q3,iqr,lower_fence,upper_fence,low_outliers,high_outliers,flagged_total,flagged_percent,action
+Household consumption,load_kw,kW,0.093,0.297,0.204,-0.213,0.603,0,1624,1624,16.11111111111111,Flagged only; retained for analysis and engineering review.
+Grid import,grid_import_kw,kW,0.027,0.1998,0.1728,-0.2322,0.45899999999999996,0,1683,1683,16.69642857142857,Flagged only; retained for analysis and engineering review.
+Battery net power,battery_power_kw,kW,-0.31710000000000005,0.12419999999999999,0.4413,-0.9790500000000001,0.78615,1651,943,2594,25.73412698412698,Flagged only; retained for analysis and engineering review.

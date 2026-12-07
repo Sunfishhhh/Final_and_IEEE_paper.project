@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Methodology | GridScope{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ABOUT THE RESEARCH</span><h1>Methodology and assumptions</h1><p>How GridScope turns the StoreNet records into reproducible engineering results.</p></div></section>
+<div class="method-grid">
+  <article class="method-card"><span class="method-number">01</span><h2>Dataset</h2><p>Household H4 from the StoreNet comprehensive electrical load-profile dataset for Ireland. The primary file is H4_Wh.csv, with one-minute energy measurements for 2020.</p><a href="https://doi.org/10.6084/m9.figshare.c.6829134" target="_blank" rel="noopener">Figshare collection ↗</a></article>
+  <article class="method-card"><span class="method-number">02</span><h2>Unique filter</h2><p>H4 observations from 20 April 2020 at 00:00 through 26 April 2020 at 23:59, inclusive. The selected subset contains {{ "{:,.0f}".format(cleaning.final_filtered_rows) if cleaning else "the filtered" }} one-minute observations.</p></article>
+  <article class="method-card"><span class="method-number">03</span><h2>Unit conversion</h2><p>Each energy value represents a one-minute interval. Average power is calculated as P(kW) = E(Wh) × 0.06. Battery net power equals discharge minus charge.</p></article>
+  <article class="method-card"><span class="method-number">04</span><h2>Operating modes</h2><p>Charging: charge energy is positive and discharge is zero. Discharging: discharge energy is positive and charge is zero. Idle: both are zero. Simultaneous operation is retained as a separate category if it occurs.</p></article>
+  <article class="method-card"><span class="method-number">05</span><h2>Peak baseline</h2><p>The estimated battery-free grid demand is max(load − PV generation, 0). It assumes household load and PV output stay unchanged and the battery is absent. It is a derived counterfactual, not an observed experiment.</p></article>
+  <article class="method-card"><span class="method-number">06</span><h2>Statistics</h2><p>NumPy computes mean, median, sample standard deviation and sample variance (ddof = 1). Skewness uses Pandas' adjusted sample skewness. Outliers are flagged with the 1.5 × IQR rule and retained.</p></article>
+</div>
+<section class="section-block"><div class="section-title"><div><span class="eyebrow">LIMITATIONS</span><h2>What the results do and do not establish</h2></div></div>
+<div class="notice warning">The study is a descriptive analysis of one household and one seven-day period. Correlation does not establish causation. The battery-free baseline is estimated from load and PV values rather than measured in a controlled no-battery condition. Results should not be generalized to all households or seasons.</div>
+<p class="body-copy">The supplementary H4_W power file is aligned for daylight-saving time and used as a cross-check. It is not merged into the primary analysis. Three high energy-derived discharge readings are flagged for review because they exceed the reported 3.3 kW nominal battery rating; they are retained in the data to preserve traceability.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+variable_1,variable_2,pearson_r,method
+Household consumption,Battery discharge,0.7687451485610182,Pearson product-moment correlation
+Household consumption,Battery net power,0.6783236850270535,Pearson product-moment correlation
+Household consumption,Grid import,0.4793494490611423,Pearson product-moment correlation
+Household consumption,State of charge,-0.1409027014156641,Pearson product-moment correlation
+Battery discharge,Battery net power,0.8546526799802192,Pearson product-moment correlation
+Battery discharge,Grid import,-0.03412795811253187,Pearson product-moment correlation
+Battery discharge,State of charge,-0.10214255606827091,Pearson product-moment correlation
+Battery net power,Grid import,-0.14787415210260044,Pearson product-moment correlation
+Battery net power,State of charge,-0.016449242192250028,Pearson product-moment correlation
+Grid import,State of charge,-0.15672220084759275,Pearson product-moment correlation

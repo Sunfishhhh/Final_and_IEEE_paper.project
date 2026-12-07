@@ -1,0 +1,14 @@
+{% extends 'auth.html' %}
+{% block title %}Sign in | GridScope{% endblock %}
+{% block auth_content %}
+<span class="eyebrow">RESEARCH ACCESS</span>
+<h1>Welcome back.</h1>
+<p class="muted">Sign in to open your protected research workspace.</p>
+<form method="post" class="auth-form" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="field"><label for="email">{{ form.email.label.text }}</label>{{ form.email(id='email', placeholder='you@example.com', autocomplete='email') }}{% with field=form.email %}{% include '_errors.html' %}{% endwith %}</div>
+  <div class="field"><label for="password">{{ form.password.label.text }}</label>{{ form.password(id='password', placeholder='Enter your password', autocomplete='current-password') }}{% with field=form.password %}{% include '_errors.html' %}{% endwith %}</div>
+  {{ form.submit(class_='button primary full') }}
+</form>
+<p class="auth-switch">New to GridScope? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% endblock %}

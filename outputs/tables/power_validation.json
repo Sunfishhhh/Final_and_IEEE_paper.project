@@ -1,0 +1,58 @@
+{
+  "available": true,
+  "method": "Power-file timestamps shifted +1 hour during 2020-03-29 02:00 to 2020-10-25 02:00 for empirical DST alignment.",
+  "power_rows_in_selected_period": 10080,
+  "matched_complete_power_rows": 10069,
+  "power_rows_with_missing_measurements": 11,
+  "dst_adjusted_power_rows_in_full_file": 302400,
+  "soc_exact_match_percent": 100.0,
+  "battery_nominal_power_rating_kw_from_dataset_paper": 3.3,
+  "energy_derived_discharge_above_nominal_count": 3,
+  "energy_derived_discharge_above_nominal_records": [
+    {
+      "timestamp": "2020-04-23 09:56:00",
+      "energy_record_wh": 78.49,
+      "energy_derived_power_kw": 4.7094,
+      "aligned_power_file_w": null
+    },
+    {
+      "timestamp": "2020-04-23 09:57:00",
+      "energy_record_wh": 102.5,
+      "energy_derived_power_kw": 6.1499999999999995,
+      "aligned_power_file_w": 3075.0
+    },
+    {
+      "timestamp": "2020-04-24 18:22:00",
+      "energy_record_wh": 56.9,
+      "energy_derived_power_kw": 3.4139999999999997,
+      "aligned_power_file_w": 1707.0
+    }
+  ],
+  "variables": {
+    "Discharge": {
+      "matched_rows": 10069,
+      "within_1_w_percent": 99.98013705432516,
+      "mean_absolute_difference_w": 0.5161585063064846,
+      "maximum_absolute_difference_w": 3075.0
+    },
+    "Charge": {
+      "matched_rows": 10069,
+      "within_1_w_percent": 99.99006852716258,
+      "mean_absolute_difference_w": 0.15955904260602324,
+      "maximum_absolute_difference_w": 975.0
+    },
+    "PV production": {
+      "matched_rows": 10069,
+      "within_1_w_percent": 99.97020558148773,
+      "mean_absolute_difference_w": 0.2112821531433116,
+      "maximum_absolute_difference_w": 1098.0
+    },
+    "Household consumption": {
+      "matched_rows": 10069,
+      "within_1_w_percent": 99.9106167444632,
+      "mean_absolute_difference_w": 0.8920051643658762,
+      "maximum_absolute_difference_w": 4406.200000000001
+    }
+  },
+  "note": "The H4_Wh file remains the primary source because it includes direct grid import and export energy. H4_W is used only for aligned cross-validation."
+}

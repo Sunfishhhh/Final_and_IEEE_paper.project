@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Signed out | GridScope{% endblock %}
+{% block content %}
+<section class="signedout-panel">
+  <div class="signout-ring"><span>✓</span></div>
+  <span class="eyebrow">SESSION ENDED</span>
+  <h1>You are signed out.</h1>
+  <p>Your research session has ended. Protected dashboards, datasets, and output files require authentication.</p>
+  <a class="button primary" href="{{ url_for('login') }}">Return to sign in <span>↗</span></a>
+</section>
+{% endblock %}

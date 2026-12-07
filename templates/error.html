@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} | GridScope{% endblock %}
+{% block content %}
+<section class="panel error-panel"><span class="eyebrow">REQUEST NOTICE</span><h1>{{ heading }}</h1><p>{{ message }}</p><a class="button secondary" href="{{ url_for('home') }}">Return home</a></section>
+{% endblock %}

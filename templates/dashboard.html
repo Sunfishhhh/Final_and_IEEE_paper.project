@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Research dashboard | GridScope{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div>
+    <span class="eyebrow">PROTECTED RESEARCH WORKSPACE · {{ topic_id }}</span>
+    <h1>Research dashboard</h1>
+    <p>Battery discharge and residential peak demand — Household H4.</p>
+  </div>
+  <form method="post" action="{{ url_for('run_analysis') }}" class="run-form">
+    {{ action_form.hidden_tag() }}
+    <button class="button primary" type="submit">↻ Run / refresh analysis</button>
+  </form>
+</section>
+{% if summary %}
+<section class="dataset-ribbon">
+  <div><span>DATA SOURCE</span><strong>StoreNet · Figshare</strong></div>
+  <div><span>SELECTED SUBSET</span><strong>H4 · 20–26 April 2020</strong></div>
+  <div><span>RESOLUTION</span><strong>1 minute</strong></div>
+  <div><span>OBSERVATIONS</span><strong>{{ "{:,.0f}".format(summary.observation_count) }}</strong></div>
+</section>
+<section class="metric-grid">
+  <article class="metric-card"><span>ESTIMATED BATTERY-FREE PEAK</span><strong>{{ "%.3f"|format(summary.peak_shaving.baseline_peak_kw) }} <i>kW</i></strong><small>{{ summary.peak_shaving.baseline_peak_timestamp }}</small></article>
+  <article class="metric-card"><span>OBSERVED GRID-IMPORT PEAK</span><strong>{{ "%.3f"|format(summary.peak_shaving.observed_grid_import_peak_kw) }} <i>kW</i></strong><small>{{ summary.peak_shaving.observed_grid_import_peak_timestamp }}</small></article>
+  <article class="metric-card accent"><span>ESTIMATED PEAK DIFFERENCE</span><strong>{{ "%.3f"|format(summary.peak_shaving.estimated_peak_difference_kw) }} <i>kW</i></strong><small>{{ "%.2f"|format(summary.peak_shaving.estimated_peak_difference_percent) }}% of estimated baseline</small></article>
+  <article class="metric-card"><span>PIPELINE PROCESSING TIME</span><strong>{{ "%.2f"|format(summary.processing_time_seconds) }} <i>s</i></strong><small>Load, analysis, visualization and exports</small></article>
+</section>
+<section class="peak-callout">
+  <div>
+    <span class="eyebrow">COINCIDENT PEAK OBSERVATION</span>
+    <h2>{{ summary.peak_shaving.at_baseline_peak.operating_mode }} · {{ summary.peak_shaving.baseline_peak_timestamp }}</h2>
+    <p>At the estimated no-battery peak, household load was {{ "%.3f"|format(summary.peak_shaving.at_baseline_peak.load_kw) }} kW, PV generation was {{ "%.3f"|format(summary.peak_shaving.at_baseline_peak.pv_generation_kw) }} kW, battery discharge was {{ "%.3f"|format(summary.peak_shaving.at_baseline_peak.battery_discharge_kw) }} kW, grid import was {{ "%.3f"|format(summary.peak_shaving.at_baseline_peak.grid_import_kw) }} kW, and state of charge was {{ "%.0f"|format(summary.peak_shaving.at_baseline_peak.state_of_charge_percent) }}%.</p>
+  </div>
+  <div class="peak-delta"><strong>{{ "%.2f"|format(summary.peak_shaving.estimated_peak_difference_percent) }}%</strong><span>derived peak difference</span></div>
+</section>
+<div class="notice warning"><strong>Interpretation limit:</strong> {{ summary.peak_shaving.caution }} The estimated baseline assumes household load and PV generation would remain unchanged without the battery.</div>
+
+<section class="section-block">
+  <div class="section-title"><div><span class="eyebrow">STATIC VISUALIZATIONS</span><h2>Demand and battery behavior</h2></div><a href="{{ url_for('dataset') }}">View dataset details ↗</a></div>
+  <div class="chart-grid">
+    <article class="chart-card wide"><img src="{{ url_for('research_output', kind='static', filename='demand_profile.png') }}" alt="Household load, measured grid import and estimated no-battery grid import over seven days"><div class="chart-caption"><strong>Figure 1. Demand and grid-import profile</strong><span>Line plot · average power (kW)</span></div></article>
+    <article class="chart-card"><img src="{{ url_for('research_output', kind='static', filename='operating_mode_boxplot.png') }}" alt="Boxplots comparing load and grid import across charging, discharging and idle modes"><div class="chart-caption"><strong>Figure 2. Operating-mode comparison</strong><span>Boxplots · average power (kW)</span></div></article>
+    <article class="chart-card"><img src="{{ url_for('research_output', kind='static', filename='load_vs_discharge_scatter.png') }}" alt="Scatter plot of household load and battery discharge power"><div class="chart-caption"><strong>Figure 3. Load versus battery discharge</strong><span>Scatter plot · kW versus kW</span></div></article>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-title"><div><span class="eyebrow">PLAYABLE DATA ANIMATIONS</span><h2>Explore change over time</h2></div><span class="tag">Play · Pause · frame slider</span></div>
+  <div class="animation-grid">
+    <article class="animation-card"><div class="animation-heading"><strong>Animation 1 — Chronological demand progression</strong><span>Hourly frames · 168 steps</span></div><iframe title="Playable hourly demand progression" src="{{ url_for('research_output', kind='animations', filename='hourly_demand_progression.html') }}" loading="lazy"></iframe><p>Reveals how household load, measured grid import, and the estimated battery-free baseline evolve through the selected week. Each frame adds one hour.</p></article>
+    <article class="animation-card"><div class="animation-heading"><strong>Animation 2 — Daily battery operation</strong><span>Daily frames · 7 steps</span></div><iframe title="Playable daily battery operation" src="{{ url_for('research_output', kind='animations', filename='daily_battery_operation.html') }}" loading="lazy"></iframe><p>Compares hourly household load, grid import, and signed battery power for each calendar day. Positive battery power indicates discharge; negative values indicate charging.</p></article>
+  </div>
+</section>
+
+<section class="section-block two-col-section">
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">DESCRIPTIVE STATISTICS</span><h2>Summary of variables</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Variable</th><th>Unit</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Variance</th></tr></thead><tbody>
+    {% for row in summary.descriptive_statistics %}
+      <tr><td>{{ row.variable }}</td><td>{{ row.unit }}</td><td>{{ "{:,.0f}".format(row.count) }}</td><td>{{ "%.4f"|format(row.mean) }}</td><td>{{ "%.4f"|format(row.median) }}</td><td>{{ "%.4f"|format(row.sample_std_ddof1) }}</td><td>{{ "%.4f"|format(row.sample_variance_ddof1) }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">SD and variance are sample estimates using ddof = 1. Variance units are squared.</p>
+  </article>
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">DISTRIBUTION MEASURES</span><h2>Skewness and spread</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Variable</th><th>Skewness</th><th>Q1</th><th>Q3</th><th>IQR</th></tr></thead><tbody>
+    {% for row in summary.descriptive_statistics %}
+      <tr><td>{{ row.variable }}</td><td>{{ "%.3f"|format(row.skewness_pandas_adjusted) }}</td><td>{{ "%.3f"|format(row.q1) }}</td><td>{{ "%.3f"|format(row.q3) }}</td><td>{{ "%.3f"|format(row.iqr) }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">Skewness uses Pandas adjusted sample skewness. Quartiles and IQR are calculated from the selected observations.</p>
+  </article>
+</section>
+
+<section class="section-block two-col-section">
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">OPERATING-MODE COMPARISON</span><h2>Mean operating values</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Count</th><th>Load (kW)</th><th>Grid (kW)</th><th>Battery (kW)</th><th>SOC (%)</th></tr></thead><tbody>
+    {% for row in summary.group_comparison %}
+      <tr><td>{{ row.operating_mode }}</td><td>{{ "{:,.0f}".format(row.count) }}</td><td>{{ "%.3f"|format(row.mean_load_kw) }}</td><td>{{ "%.3f"|format(row.mean_grid_import_kw) }}</td><td>{{ "%.3f"|format(row.mean_battery_net_power_kw) }}</td><td>{{ "%.2f"|format(row.mean_soc_percent) }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">Operating modes are assigned from charge and discharge energy recorded in each one-minute interval.</p>
+  </article>
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">PEARSON CORRELATION</span><h2>Selected variable pairs</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Variable 1</th><th>Variable 2</th><th>r</th></tr></thead><tbody>
+    {% for row in summary.correlations %}
+      <tr><td>{{ row.variable_1 }}</td><td>{{ row.variable_2 }}</td><td>{% if row.pearson_r is not none %}{{ "%.3f"|format(row.pearson_r) }}{% else %}Not defined{% endif %}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">Pearson r measures linear association; it does not establish causation.</p>
+  </article>
+</section>
+
+<section class="section-block two-col-section">
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">OUTLIER ASSESSMENT</span><h2>1.5 × IQR flags</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Variable</th><th>Lower fence</th><th>Upper fence</th><th>Flagged</th><th>%</th></tr></thead><tbody>
+    {% for row in summary.outlier_assessment %}
+      <tr><td>{{ row.variable }}</td><td>{{ "%.3f"|format(row.lower_fence) }}</td><td>{{ "%.3f"|format(row.upper_fence) }}</td><td>{{ "{:,.0f}".format(row.flagged_total) }}</td><td>{{ "%.2f"|format(row.flagged_percent) }}%</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">Flags are retained for review and are not automatically removed from the analysis.</p>
+  </article>
+  <article class="table-card">
+    <div class="section-title"><div><span class="eyebrow">UPPER-TAIL SENSITIVITY</span><h2>Percentile demand comparison</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Percentile</th><th>Baseline (kW)</th><th>Grid (kW)</th><th>Difference (%)</th></tr></thead><tbody>
+    {% for row in summary.peak_shaving.percentile_comparison %}
+      <tr><td>{{ "%.1f"|format(row.percentile) }}th</td><td>{{ "%.3f"|format(row.baseline_kw) }}</td><td>{{ "%.3f"|format(row.observed_grid_import_kw) }}</td><td>{{ "%.2f"|format(row.difference_percent) }}%</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    <p class="table-note">Percentile differences provide a sensitivity check beyond the single maximum observation.</p>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-title"><div><span class="eyebrow">DAILY PEAKS</span><h2>Daily maximum power</h2></div></div>
+  <div class="table-card table-wrap"><table><thead><tr><th>Date</th><th>Household load peak (kW)</th><th>Estimated baseline peak (kW)</th><th>Measured grid peak (kW)</th></tr></thead><tbody>
+  {% for row in summary.daily_peak_comparison %}
+    <tr><td>{{ row.date }}</td><td>{{ "%.3f"|format(row.load_peak_kw) }}</td><td>{{ "%.3f"|format(row.estimated_no_battery_peak_kw) }}</td><td>{{ "%.3f"|format(row.measured_grid_import_peak_kw) }}</td></tr>
+  {% endfor %}
+  </tbody></table></div>
+</section>
+
+<section class="section-block download-row">
+  <div><span class="eyebrow">REPRODUCIBLE OUTPUTS</span><h2>Download analysis tables</h2></div>
+  <div class="download-links">
+    <a href="{{ url_for('research_output', kind='tables', filename='descriptive_statistics.csv') }}">Descriptive statistics ↧</a>
+    <a href="{{ url_for('research_output', kind='tables', filename='group_comparison.csv') }}">Group comparison ↧</a>
+    <a href="{{ url_for('research_output', kind='tables', filename='correlations.csv') }}">Correlations ↧</a>
+    <a href="{{ url_for('research_output', kind='tables', filename='outlier_assessment.csv') }}">Outlier assessment ↧</a>
+    <a href="{{ url_for('research_output', kind='tables', filename='daily_peak_comparison.csv') }}">Daily peaks ↧</a>
+    <a href="{{ url_for('research_output', kind='tables', filename='cleaned_subset.csv') }}">Cleaned subset ↧</a>
+  </div>
+</section>
+{% else %}
+<section class="empty-state"><div class="empty-icon">↗</div><h2>Research outputs are not available.</h2><p>Check that the H4_Wh.csv dataset is in the data folder, then run the analysis pipeline.</p><form method="post" action="{{ url_for('run_analysis') }}">{{ action_form.hidden_tag() }}<button class="button primary" type="submit">Run analysis</button></form></section>
+{% endif %}
+{% endblock %}

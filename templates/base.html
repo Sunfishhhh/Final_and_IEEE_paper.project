@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2c">
+  <title>{% block title %}GridScope | GRD-04{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}">
+    <span class="brand-mark">ϟ</span>
+    <span>GridScope <small>GRD-04</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">Methodology</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('dataset') }}">Dataset</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <form method="post" action="{{ url_for('logout') }}" class="nav-form">
+        {{ action_form.hidden_tag() }}
+        <button class="nav-signout" type="submit">Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="page-shell">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <span>GridScope · GRD-04 · Computer Programming 1</span>
+  <span>{{ student_name }} · {{ student_id }} · TUP Manila</span>
+</footer>
+</body>
+</html>
